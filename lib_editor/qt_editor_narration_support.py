@@ -17,7 +17,7 @@ from .gpu_work_lock import exclusive_gpu_work
 
 MODEL_ENV = "VIDEO_EDITOR_WHISPER_MODEL"
 PYTHON_ENV = "VIDEO_EDITOR_WHISPER_PYTHON"
-_DEV_USB_WHISPER = Path(r"D:\nvidia1660-6gbLocalM-USB\faster-whisper-large-v3-turbo")
+_DEV_USB_WHISPER = Path("faster-whisper-large-v3-turbo")
 
 
 def resolve_model(app_root: Path) -> Path:
@@ -27,7 +27,6 @@ def resolve_model(app_root: Path) -> Path:
             app_root / "models" / "faster-whisper-large-v3-turbo",
             app_root / "faster-whisper-large-v3-turbo",
             app_root.parent / "faster-whisper-large-v3-turbo",
-            _DEV_USB_WHISPER,
         ]
     )
     for candidate in candidates:
@@ -43,7 +42,6 @@ def resolve_model(app_root: Path) -> Path:
         if configured else (
             app_root / "models" / "Whisper large-v3 turbo",
             app_root.parent / "Whisper large-v3 turbo",
-            _DEV_USB_WHISPER.parent / "Whisper large-v3 turbo",
         )
     )
     if any((path / "model.safetensors").is_file() for path in raw_candidates):
@@ -65,7 +63,6 @@ def resolve_python(app_root: Path) -> Path:
             app_root / "python" / "python.exe",
             app_root.parent / "python" / "python.exe",
             app_root.parent / "WhisperRuntime" / "Scripts" / "python.exe",
-            Path(r"D:\AIModel\WhisperRuntime\Scripts\python.exe"),
         ]
     )
     if importlib.util.find_spec("faster_whisper"):
