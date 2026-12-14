@@ -19,6 +19,17 @@ python editor_gui.py
 
 Windows에서는 `Start_GUI.vbs`로 콘솔 창 없이 바로 실행할 수 있습니다. (`ffmpeg` / `ffprobe` 필요)
 
+## Whisper 자막 기능 설정 (선택)
+
+컷편집, 클립 재정렬, 멀티 오디오 트랙, FFmpeg 출력은 **Whisper 없이도** 바로 사용할 수 있습니다.
+자동 자막 추출 및 설명 녹음 전사 기능을 쓰려면 아래 순서대로 설정하세요.
+
+1. `pip install faster-whisper` 설치
+2. CTranslate2 형식의 `faster-whisper-large-v3-turbo` 모델 폴더(`model.bin`, `tokenizer.json`, `vocabulary.json`, `preprocessor_config.json` 포함)를 아래 위치 중 한 곳에 둡니다.
+   - 앱 폴더 안 `models/faster-whisper-large-v3-turbo/`
+   - 또는 환경변수 `VIDEO_EDITOR_WHISPER_MODEL`에 모델 폴더 경로 지정
+3. 앱 상단의 **모델 실행** 버튼을 눌러 모델을 올린 뒤 자막 추출/녹음 전사를 실행합니다.
+
 ## 라이선스
 
 CC BY-NC-SA 4.0 라이선스에 따라 배포됩니다. 개인 및 연구용으로는 무료이며, 상업적 활용 및 독점적 재배포는 금지됩니다.

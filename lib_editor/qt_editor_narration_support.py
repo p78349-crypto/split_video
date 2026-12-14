@@ -24,6 +24,8 @@ def resolve_model(app_root: Path) -> Path:
     configured = os.environ.get(MODEL_ENV, "").strip()
     candidates = (
         [Path(configured)] if configured else [
+            app_root / "models" / "faster-whisper-large-v3-turbo",
+            app_root / "faster-whisper-large-v3-turbo",
             app_root.parent / "faster-whisper-large-v3-turbo",
             _DEV_USB_WHISPER,
         ]
@@ -39,6 +41,7 @@ def resolve_model(app_root: Path) -> Path:
     raw_candidates = (
         (Path(configured),)
         if configured else (
+            app_root / "models" / "Whisper large-v3 turbo",
             app_root.parent / "Whisper large-v3 turbo",
             _DEV_USB_WHISPER.parent / "Whisper large-v3 turbo",
         )
@@ -48,8 +51,10 @@ def resolve_model(app_root: Path) -> Path:
             "Whisper 체크포인트 변환 및 토크나이저 파일 복사가 필요합니다."
         )
     raise FileNotFoundError(
-        f"faster-whisper-large-v3-turbo 모델을 찾지 못했습니다. "
-        f"{MODEL_ENV}에 모델 폴더를 지정하세요."
+        "Whisper 모델(faster-whisper-large-v3-turbo)을 찾지 못했습니다.\n"
+        f"1) '{app_root / 'models' / 'faster-whisper-large-v3-turbo'}' 폴더에 "
+        "CTranslate2 모델(model.bin 등)을 넣거나,\n"
+        f"2) 환경변수 {MODEL_ENV} 에 모델 폴더 경로를 지정하세요."
     )
 
 
