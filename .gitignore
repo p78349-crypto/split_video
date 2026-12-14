@@ -1,0 +1,17 @@
+# Only explicitly listed application files are eligible for publication.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/README.ko.md
+!/requirements.txt
+!/Start_GUI.vbs
+!/cli.py
+!/editor_gui.py
+!/error_log.py
+!/gui.py
+!/lib_editor/
+!/lib_editor/*.py
+!/tests/
+!/tests/test_*.py
+tests/test_usb_license.py
