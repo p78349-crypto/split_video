@@ -15,3 +15,5 @@
 !/tests/
 !/tests/test_*.py
 tests/test_usb_license.py
+__pycache__/
+*.pyc
