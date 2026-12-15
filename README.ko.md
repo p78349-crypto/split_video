@@ -1,4 +1,4 @@
-# video-editor-gui v0.2
+# video-editor-gui v0.3
 
 PyQt6와 FFmpeg, Whisper를 기반으로 영상 구간 컷편집, 클립 순서 재정렬, 멀티 오디오 트랙 및 설명 녹음, 시작/끝 텍스트 카드, 자막 생성·싱크 및 영상 출력을 지원하는 경량 데스크톱 비디오 편집기입니다.
 
@@ -25,9 +25,10 @@ Windows에서는 `Start_GUI.vbs`로 콘솔 창 없이 바로 실행할 수 있�
 자동 자막 추출 및 설명 녹음 전사 기능을 쓰려면 아래 순서대로 설정하세요.
 
 1. `pip install faster-whisper` 설치
-2. Hugging Face에서 **이미 CTranslate2 형식으로 변환된** `faster-whisper` 모델(예: `deepdml/faster-whisper-large-v3-turbo-ct2` 또는 `Systran/faster-whisper-large-v3` — `model.bin`, `tokenizer.json`, `vocabulary.json`, `preprocessor_config.json` 포함, 별도 변환 불필요)을 받아 아래 위치 중 한 곳에 둡니다.
-   - 앱 폴더 안 `models/faster-whisper-large-v3-turbo/`
-   - 또는 환경변수 `VIDEO_EDITOR_WHISPER_MODEL`에 모델 폴더 경로 지정
+2. 아래 명령으로 CTranslate2 형식의 `faster-whisper-large-v3-turbo` 모델을 `models/` 폴더에 자동 다운로드합니다(또는 환경변수 `VIDEO_EDITOR_WHISPER_MODEL`에 기존 모델 폴더 경로 지정):
+   ```bash
+   python -m lib_editor.download_model
+   ```
 3. 앱 상단의 **모델 실행** 버튼을 눌러 모델을 올린 뒤 자막 추출/녹음 전사를 실행합니다.
 
 ## 라이선스

@@ -1,4 +1,4 @@
-# video-editor-gui v0.2
+# video-editor-gui v0.3
 
 [한국어 문서 (Korean)](./README.ko.md)
 
@@ -27,9 +27,11 @@ Cutting, clip reordering, multi-track audio, and FFmpeg export work **without** 
 To enable automatic subtitle generation / narration transcription:
 
 1. Install `faster-whisper`: `pip install faster-whisper`
-2. Download a **pre-converted CTranslate2** `faster-whisper-large-v3-turbo` model from Hugging Face (for example `deepdml/faster-whisper-large-v3-turbo-ct2` or `Systran/faster-whisper-large-v3` — containing `model.bin`, `tokenizer.json`, `vocabulary.json`, `preprocessor_config.json`; no manual conversion needed) and place it in:
-   - `models/faster-whisper-large-v3-turbo/` inside the app folder, **or**
-   - set the `VIDEO_EDITOR_WHISPER_MODEL` environment variable to your model folder path.
+2. Download the pre-converted CTranslate2 `faster-whisper-large-v3-turbo` model into `models/` with:
+   ```bash
+   python -m lib_editor.download_model
+   ```
+   (Or set the `VIDEO_EDITOR_WHISPER_MODEL` environment variable to an existing model folder path.)
 3. Click **Run Model** in the top bar before extracting subtitles or transcribing narration.
 
 ## License
