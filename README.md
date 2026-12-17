@@ -12,7 +12,13 @@ A lightweight Windows Python (PyQt6) video editor for range cutting, clip reorde
 - **15 Languages, 5 Themes & Rounded UI**: Instant switching across 15 languages and 5 themes (Dark, Nord Aurora, Warm Charcoal, Sepia, Light) with 8px rounded buttons and `settings.json` persistence.
 - **Windowless Launcher & Error Logs**: Launch without a console window via `Start_GUI.vbs`; errors are recorded under `logs/`.
 
-## Quick Start
+## Standalone Windows Application
+
+Download `VideoEditor.exe` from [Releases](https://github.com/p78349-crypto/split_video/releases) and run it directly. No Python installation or dependencies are required.
+- `ffmpeg` / `ffprobe` is required for video processing and export (on `PATH` or in `ffmpeg\bin\` next to the executable).
+- Settings (`settings.json`) and logs (`logs\`) are saved next to the executable.
+
+## Run from Source
 
 ```bash
 pip install -r requirements.txt
@@ -20,6 +26,7 @@ python editor_gui.py
 ```
 
 On Windows, double-click `Start_GUI.vbs` to launch without a console window. (`ffmpeg` / `ffprobe` required on `PATH` or in `ffmpeg/bin/`.)
+To build the standalone executable yourself, install PyInstaller and run `powershell -File packaging_ve\build.ps1`.
 
 ## Whisper Subtitle Setup (Optional)
 

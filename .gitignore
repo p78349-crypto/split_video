@@ -12,6 +12,8 @@
 !/gui.py
 !/lib_editor/
 !/lib_editor/*.py
+!/packaging_ve/
+!/packaging_ve/build.ps1
 !/tests/
 !/tests/test_*.py
 tests/test_usb_license.py

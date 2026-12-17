@@ -39,6 +39,12 @@ from .qt_editor_whisper_session import WhisperSession
 from .video_probe import VideoInfo
 
 
+def _data_root() -> Path:
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parents[1]
+
+
 class EditorWindow(
     QMainWindow, EditorActions, EditorPanels, MarkSelectionHistory,
     AudioActions, HelpActions, TitleCardActions,
@@ -46,7 +52,7 @@ class EditorWindow(
 ):
     def __init__(self):
         super().__init__()
-        self._settings_path = Path(__file__).resolve().parents[1] / "settings.json"
+        self._settings_path = _data_root() / "settings.json"
         self._ui_lang = "ko"
         self._ui_theme = "다크"
         self._load_ui_settings()
@@ -92,7 +98,7 @@ class EditorWindow(
         self._thread_pool.setMaxThreadCount(3)
         self._whisper_loading = False
         self._whisper_work_active = False
-        self._whisper_session = WhisperSession(Path(__file__).resolve().parents[1], self)
+        self._whisper_session = WhisperSession(_data_root(), self)
         self._whisper_session.state_changed.connect(self._whisper_state_changed)
         self._frame_timer = QTimer(self)
         self._frame_timer.setSingleShot(True)
@@ -226,7 +232,7 @@ class EditorWindow(
             self._whisper_session.stop()
             return
         try:
-            root = Path(__file__).resolve().parents[1]
+            root = _data_root()
             model, python = resolve_model(root), resolve_python(root)
         except (FileNotFoundError, RuntimeError) as exc:
             QMessageBox.warning(self, "Whisper 준비 실패", str(exc))

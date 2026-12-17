@@ -132,6 +132,8 @@ def _build_worker_command(
         "--model",
         str(model_path),
     ]
+    if getattr(sys, "frozen", False) and python_path.resolve() == Path(sys.executable).resolve():
+        return [str(python_path), "--worker", "video_subtitle_worker", *args]
     if worker.is_file():
         return [str(python_path), str(worker), *args]
     app_root = Path(__file__).resolve().parents[1]

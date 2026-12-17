@@ -10,7 +10,13 @@ PyQt6와 FFmpeg, Whisper를 기반으로 영상 구간 컷편집, 클립 순서 
 - **15개국어 & 5종 테마 & 라운드 버튼**: 상단에서 15개 언어 및 5종 테마(다크 · 노드 오로라 · 웜 차콜 · 세피아 · 라이트)를 즉시 전환하며 `settings.json`에 자동 저장됩니다.
 - **무창 실행 & 로그 기록**: `Start_GUI.vbs`로 콘솔 창 없이 실행되며 오류 로그는 `logs/`에 자동 저장됩니다.
 
-## 실행 방법
+## Windows 단독 실행
+
+[Releases](https://github.com/p78349-crypto/split_video/releases)에서 `VideoEditor.exe`를 내려받아 바로 실행하세요. Python이나 별도 패키지 설치가 필요 없습니다.
+- 영상 편집 및 출력에는 `ffmpeg` / `ffprobe`가 필요합니다 (`PATH` 또는 실행 파일 옆 `ffmpeg\bin\`).
+- 설정(`settings.json`)과 오류 로그(`logs\`)는 실행 파일 옆에 저장됩니다.
+
+## 소스 코드로 실행
 
 ```bash
 pip install -r requirements.txt
@@ -18,6 +24,7 @@ python editor_gui.py
 ```
 
 Windows에서는 `Start_GUI.vbs`로 콘솔 창 없이 바로 실행할 수 있습니다. (`ffmpeg` / `ffprobe` 필요)
+단독 EXE를 직접 빌드하려면 PyInstaller를 설치한 뒤 `powershell -File packaging_ve\build.ps1`을 실행하세요.
 
 ## Whisper 자막 기능 설정 (선택)
 

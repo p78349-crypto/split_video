@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import queue
 import subprocess
+import sys
 import tempfile
 import threading
 
@@ -48,17 +49,21 @@ class WhisperSession(QObject):
 
     def _launch(self, python: Path, model: Path, device: str):
         self.state_changed.emit("loading", device)
-        launcher = (
-            "import sys; "
-            f"sys.path.insert(0, {str(self.app_root)!r}); "
-            "from lib_editor.whisper_server import main; "
-            "raise SystemExit(main())"
-        )
         self._stderr = tempfile.TemporaryFile(mode="w+t", encoding="utf-8")
         flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        if getattr(sys, "frozen", False) and python.resolve() == Path(sys.executable).resolve():
+            command = [str(python), "--worker", "whisper_server", "--model", str(model), "--device", device]
+        else:
+            launcher = (
+                "import sys; "
+                f"sys.path.insert(0, {str(self.app_root)!r}); "
+                "from lib_editor.whisper_server import main; "
+                "raise SystemExit(main())"
+            )
+            command = [str(python), "-u", "-c", launcher, "--model", str(model), "--device", device]
         try:
             self.process = subprocess.Popen(
-                [str(python), "-u", "-c", launcher, "--model", str(model), "--device", device],
+                command,
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self._stderr,
                 text=True, encoding="utf-8", errors="replace", bufsize=1,
                 creationflags=flags,

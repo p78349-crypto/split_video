@@ -1,6 +1,7 @@
 # encoding: utf-8
 """Generate subtitles from sequence speech and apply user corrections."""
 
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -46,7 +47,11 @@ class VideoSubtitleActions:
                 self, "클립 없음", "먼저 영상 클립을 추가하세요."
             )
             return
-        app_root = Path(__file__).resolve().parents[1]
+        app_root = (
+            Path(sys.executable).resolve().parent
+            if getattr(sys, "frozen", False)
+            else Path(__file__).resolve().parents[1]
+        )
         try:
             model_path = resolve_model(app_root)
             python_path = resolve_python(app_root)

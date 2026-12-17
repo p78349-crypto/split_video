@@ -128,7 +128,9 @@ def create_transcription_job(
         "--ffmpeg",
         ffmpeg_path,
     ]
-    if worker_script.is_file():
+    if getattr(sys, "frozen", False) and python_path.resolve() == Path(sys.executable).resolve():
+        command = [str(python_path), "--worker", "whisper_worker", *args]
+    elif worker_script.is_file():
         command = [str(python_path), str(worker_script), *args]
     else:
         app_root = Path(__file__).resolve().parents[1]

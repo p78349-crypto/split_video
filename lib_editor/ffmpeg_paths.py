@@ -20,11 +20,17 @@ def find_ffmpeg() -> str:
 
     app_root = Path(__file__).resolve().parents[1]
     project_root = app_root.parent
-    for root in (app_root, project_root):
+    roots = [app_root, project_root]
+    if getattr(sys, "frozen", False):
+        exe_dir = Path(sys.executable).resolve().parent
+        meipass = getattr(sys, "_MEIPASS", None)
+        roots = [exe_dir, *([Path(meipass)] if meipass else []), *roots]
+    for root in roots:
         for rel in (
             Path("ffmpeg/ffmpeg-8.1-full_build/bin/ffmpeg.exe"),
             Path("ffmpeg/bin/ffmpeg.exe"),
             Path("tools/ffmpeg/bin/ffmpeg.exe"),
+            Path("bin/ffmpeg.exe"),
         ):
             candidate = root / rel
             if candidate.is_file():
